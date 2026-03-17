@@ -1,4 +1,4 @@
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 
 def test_calculator_addition():
@@ -9,6 +9,8 @@ def test_calculator_addition():
         page.fill("#a", "2")
         page.fill("#b", "3")
         page.click("text=Add")
-        result = page.inner_text("#result")
-        assert result == "Result: 5"
+
+        result = page.locator("#result")
+        expect(result).to_have_text("Result: 5")
+
         browser.close()

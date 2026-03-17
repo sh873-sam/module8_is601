@@ -6,6 +6,7 @@
     <title>FastAPI Calculator</title>
 </head>
 <body>
+
     <h1>FastAPI Calculator</h1>
 
     <input id="a" type="number" placeholder="First number">
@@ -30,12 +31,13 @@
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ a, b })
+                body: JSON.stringify({ a: a, b: b })
             });
 
             const data = await response.json();
             document.getElementById("result").innerText = `Result: ${data.result}`;
         }
     </script>
+
 </body>
 </html>
